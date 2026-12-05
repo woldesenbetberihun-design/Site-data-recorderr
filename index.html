@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174c3c">
+  <title>FieldNotes — Site Data Recorder</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#17231e;background:#f4f7f4;font-synthesis:none;text-rendering:optimizeLegibility;--green:#176146;--line:#dce5df;--muted:#65736b}
+    *{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer}.topbar{background:#174c3c;color:white;padding:22px max(22px,calc((100vw - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;border-radius:12px;background:#ffffff20;display:grid;place-items:center;font-size:23px}.brand h1{font-size:19px;margin:0}.brand p{margin:3px 0 0;color:#d4e4dc;font-size:13px}.top-actions{display:flex;gap:9px;flex-wrap:wrap}.wrap{max-width:1120px;margin:28px auto;padding:0 20px}.intro{margin-bottom:20px}.intro h2{font-size:25px;margin:0 0 5px}.intro p{margin:0;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(330px,.92fr);gap:20px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 20px #17382708}.card h3{margin:0 0 17px;font-size:17px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:650;color:#35453c}.field input,.field select,.field textarea,.search{width:100%;border:1px solid #cfdad3;border-radius:9px;padding:10px 11px;background:#fff;color:#17231e;outline:none}.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:var(--green);box-shadow:0 0 0 3px #17614618}.field textarea{min-height:96px;resize:vertical}.help{font-size:12px;color:var(--muted)}.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn-primary{background:var(--green);color:white}.btn-primary:hover{background:#104b35}.btn-light{background:#ffffff1a;border:1px solid #ffffff50;color:white}.btn-outline{background:#fff;border:1px solid var(--line);color:#26382e}.btn-danger{color:#a73535;background:#fff1f0;border:1px solid #f1d3d0;padding:7px 10px;font-size:12px}.form-actions{display:flex;gap:10px;justify-content:flex-end;padding-top:3px}.records-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.records-head h3{margin:0}.count{font-size:12px;background:#e8f2ec;color:#22583e;border-radius:999px;padding:5px 9px;font-weight:700}.search{margin-bottom:13px}.empty{border:1px dashed #cad7cf;border-radius:12px;padding:26px 18px;text-align:center;color:var(--muted);font-size:14px}.record-list{display:flex;flex-direction:column;gap:11px}.record{border:1px solid var(--line);border-radius:12px;padding:14px}.record-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.record h4{margin:0;font-size:15px}.record small{color:var(--muted)}.badge{font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;background:#e8f2ec;color:#245a41;white-space:nowrap}.badge.planned{background:#fff2d9;color:#79571a}.badge.issue{background:#ffeded;color:#a33b3b}.record-meta{display:flex;flex-wrap:wrap;gap:8px 13px;color:#53645a;font-size:12px;margin:10px 0}.record-notes{font-size:13px;line-height:1.45;color:#35453c;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 11px}.record-actions{display:flex;justify-content:flex-end}.privacy{font-size:12px;color:var(--muted);line-height:1.5;margin:15px 2px 0}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#183c2e;color:white;padding:11px 16px;border-radius:10px;box-shadow:0 8px 30px #0002;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}.footer{color:#79867e;text-align:center;font-size:12px;margin:24px 0 30px}@media(max-width:800px){.layout{grid-template-columns:1fr}.topbar{align-items:flex-start}.wrap{margin-top:22px}}@media(max-width:520px){.topbar{padding:17px 16px}.top-actions{justify-content:flex-end}.brand h1{font-size:16px}.brand p{font-size:12px}.btn{padding:9px 10px;font-size:13px}.wrap{padding:0 13px}.card{padding:17px}.grid{grid-template-columns:1fr;gap:0}.field.full{grid-column:auto}.intro h2{font-size:22px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark" aria-hidden="true">⌖</div><div><h1>FieldNotes</h1><p>Site data recorder</p></div></div>
+    <div class="top-actions"><button class="btn btn-light" id="exportBtn" type="button">↓ Export CSV</button><button class="btn btn-light" id="clearBtn" type="button">Clear all</button></div>
+  </header>
+  <main class="wrap">
+    <section class="intro"><h2>Site visit log</h2><p>Capture field observations and keep your site records organized.</p></section>
+    <div class="layout">
+      <section class="card" aria-labelledby="formTitle">
+        <h3 id="formTitle">＋ Record a site visit</h3>
+        <form id="siteForm">
+          <div class="grid">
+            <div class="field"><label for="siteName">Site name *</label><input id="siteName" name="siteName" required maxlength="100" placeholder="e.g. North Ridge plot"></div>
+            <div class="field"><label for="visitDate">Visit date *</label><input id="visitDate" name="visitDate" type="date" required></div>
+            <div class="field"><label for="location">Location</label><input id="location" name="location" maxlength="120" placeholder="Town, region or address"></div>
+            <div class="field"><label for="recorder">Recorded by</label><input id="recorder" name="recorder" maxlength="80" placeholder="Your name"></div>
+            <div class="field"><label for="siteType">Site type</label><select id="siteType" name="siteType"><option value="">Select a type</option><option>Construction</option><option>Environmental</option><option>Agriculture</option><option>Infrastructure</option><option>Research</option><option>Other</option></select></div>
+            <div class="field"><label for="status">Visit status</label><select id="status" name="status"><option>Completed</option><option>Planned</option><option>Needs follow-up</option></select></div>
+            <div class="field full"><label for="coordinates">Coordinates <span class="help">(optional)</span></label><input id="coordinates" name="coordinates" maxlength="80" placeholder="e.g. 9.03, 38.74"><span class="help">Enter latitude and longitude, or another location reference.</span></div>
+            <div class="field full"><label for="observations">Observations / notes</label><textarea id="observations" name="observations" maxlength="3000" placeholder="Record conditions, measurements, issues, or follow-up actions…"></textarea></div>
+          </div>
+          <div class="form-actions"><button class="btn btn-outline" type="reset">Reset</button><button class="btn btn-primary" type="submit">Save site record</button></div>
+        </form>
+      </section>
+      <section class="card" aria-labelledby="recordsTitle">
+        <div class="records-head"><h3 id="recordsTitle">Saved records</h3><span class="count" id="recordCount">0 records</span></div>
+        <input class="search" id="searchInput" type="search" aria-label="Search records" placeholder="Search site, location, notes…">
+        <div id="recordList" class="record-list"></div>
+        <p class="privacy">Records are saved only in this browser on this device. Export a CSV backup before clearing browser data or switching devices.</p>
+      </section>
+    </div>
+    <p class="footer">FieldNotes · Simple, local-first site record keeping</p>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  const STORAGE_KEY = 'fieldnotes-site-records-v1';
+  const form = document.getElementById('siteForm');
+  const list = document.getElementById('recordList');
+  const count = document.getElementById('recordCount');
+  const search = document.getElementById('searchInput');
+  const today = new Date().toISOString().slice(0, 10);
+  document.getElementById('visitDate').value = today;
+  let records = loadRecords();
+  let toastTimer;
+
+  function loadRecords() {
+    try {
+      const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return Array.isArray(value) ? value.filter(item => item && typeof item.id === 'string') : [];
+    } catch { return []; }
+  }
+  function persist() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }
+    catch { notify('Could not save. Browser storage may be full or unavailable.'); }
+  }
+  function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  }
+  function statusClass(status) {
+    if (status === 'Planned') return 'planned';
+    if (status === 'Needs follow-up') return 'issue';
+    return '';
+  }
+  function render() {
+    const query = search.value.trim().toLocaleLowerCase();
+    const filtered = records.filter(record => Object.values(record).some(value => String(value).toLocaleLowerCase().includes(query)));
+    count.textContent = `${records.length} ${records.length === 1 ? 'record' : 'records'}`;
+    if (!filtered.length) {
+      list.innerHTML = `<div class="empty">${records.length ? 'No records match your search.' : 'No site records yet. Add your first visit using the form.'}</div>`;
+      return;
+    }
+    list.innerHTML = filtered.map(record => `
+      <article class="record">
+        <div class="record-top"><div><h4>${escapeHTML(record.siteName)}</h4><small>${escapeHTML(record.visitDate)}</small></div><span class="badge ${statusClass(record.status)}">${escapeHTML(record.status)}</span></div>
+        <div class="record-meta">${record.location ? `<span>⌖ ${escapeHTML(record.location)}</span>` : ''}${record.siteType ? `<span>${escapeHTML(record.siteType)}</span>` : ''}${record.recorder ? `<span>By ${escapeHTML(record.recorder)}</span>` : ''}${record.coordinates ? `<span>${escapeHTML(record.coordinates)}</span>` : ''}</div>
+        ${record.observations ? `<p class="record-notes">${escapeHTML(record.observations)}</p>` : ''}
+        <div class="record-actions"><button class="btn btn-danger" type="button" data-delete="${escapeHTML(record.id)}" aria-label="Delete record for ${escapeHTML(record.siteName)}">Delete</button></div>
+      </article>`).join('');
+  }
+  function notify(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const record = Object.fromEntries(data.entries());
+    record.id = globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    record.createdAt = new Date().toISOString();
+    records.unshift(record);
+    persist();
+    render();
+    form.reset();
+    document.getElementById('visitDate').value = new Date().toISOString().slice(0, 10);
+    document.getElementById('siteName').focus();
+    notify('Site record saved on this device.');
+  });
+  form.addEventListener('reset', () => setTimeout(() => { document.getElementById('visitDate').value = new Date().toISOString().slice(0, 10); }, 0));
+  list.addEventListener('click', event => {
+    const button = event.target.closest('[data-delete]');
+    if (!button) return;
+    const record = records.find(item => item.id === button.dataset.delete);
+    if (!record || !confirm(`Delete the record for “${record.siteName}”?`)) return;
+    records = records.filter(item => item.id !== button.dataset.delete);
+    persist(); render(); notify('Record deleted.');
+  });
+  search.addEventListener('input', render);
+  document.getElementById('clearBtn').addEventListener('click', () => {
+    if (!records.length) return notify('There are no records to clear.');
+    if (!confirm(`Permanently delete all ${records.length} site records from this browser? Export a backup first if needed.`)) return;
+    records = []; persist(); render(); notify('All records cleared.');
+  });
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    if (!records.length) return notify('There are no records to export yet.');
+    const columns = ['siteName','visitDate','location','recorder','siteType','status','coordinates','observations','createdAt'];
+    const csvCell = value => `"${String(value ?? '').replace(/"/g, '""')}"`;
+    const csv = [columns.map(csvCell).join(','), ...records.map(record => columns.map(key => csvCell(record[key])).join(','))].join('\r\n');
+    const blob = new Blob(['\ufeff', csv], {type:'text/csv;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url; link.download = `site-records-${today}.csv`;
+    document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
+    notify('CSV export downloaded.');
+  });
+  render();
+})();
+</script>
+</body>
+</html>
